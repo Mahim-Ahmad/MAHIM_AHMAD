@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education — Mahim</title>
+<link rel="icon" type="image/x-icon" href="M.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"></div>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader" aria-hidden="true">
+  <div class="hud" id="hud">
+    <div class="wheel-wrap">
+      <svg class="wheel" viewBox="0 0 400 400">
+        <circle class="rot-slow" cx="200" cy="200" r="170" fill="none" stroke="var(--pl-blue-dim)" stroke-width="1.5" stroke-dasharray="4 10"/>
+        <polygon class="rot-slow-rev" points="200,60 320,130 320,270 200,340 80,270 80,130" fill="none" stroke="var(--pl-blue)" stroke-width="1.3" opacity="0.55"/>
+        <g class="rot-slow" opacity="0.9">
+          <circle cx="200" cy="200" r="120" fill="none" stroke="var(--pl-blue)" stroke-width="1.5" opacity="0.4"/>
+          <g id="ticks"></g>
+        </g>
+        <g class="rot-fast" id="blades"></g>
+        <circle class="core" cx="200" cy="200" r="26" fill="var(--pl-blue-glow)"/>
+        <circle cx="200" cy="200" r="40" fill="none" stroke="var(--pl-blue-glow)" stroke-width="1" opacity="0.5"/>
+        <g class="rot-slow-rev"><circle cx="200" cy="30" r="4" fill="var(--pl-blue-glow)"/></g>
+        <g class="rot-slow"><circle cx="370" cy="200" r="3" fill="var(--pl-blue)"/></g>
+      </svg>
+    </div>
+
+    <div class="bl-wrap">
+      <svg class="bl-hex" viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="var(--pl-blue)" stroke-width="1.5"/></svg>
+      <div class="bl-bar"><div class="bl-fill" id="plFill"></div></div>
+      <svg class="bl-hex-right" viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="var(--pl-blue)" stroke-width="1.5"/></svg>
+    </div>
+
+    <div class="access-text"><span id="plPct">0%</span></div>
+  </div>
+</div>
+
+<header>
+  <nav>
+    <!-- Left: Profile -->
+    <div class="nav-profile">
+        <div class="avatar-wrap">
+            <div class="avatar-ring" aria-hidden="true"></div>
+            <div class="avatar" id="avatar"></div>
+        </div>
+        <div class="brand-name" id="brandName" aria-label="Mahim"></div>
+    </div>
+
+    <!-- Middle: Desktop Menu -->
+    <ul class="navlinks" id="navlinks"></ul>
+
+    <!-- Right: Theme + Hamburger -->
+    <div class="nav-actions">
+
+        <div class="theme-wrap">
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Change color theme">
+                <span class="theme-dot"></span>
+            </button>
+
+            <div class="theme-panel" id="themePanel"></div>
+        </div>
+
+        <button
+            class="hamburger"
+            id="hamburgerBtn"
+            aria-label="Toggle menu"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <ul class="mobile-menu-links" id="mobileMenuLinks"></ul>
+    </div>
+
+</nav>
+</header>
+
+
+<div class="wrap">
+
+
+<section id="education">
+    <div class="sec-head sec-head-glow"><span class="sec-num"><span class="sec-num-text">02</span></span><span class="sec-title">Education</span><span class="sec-head-icon" id="eduHeadIcon"></span><span class="sec-line"></span></div>
+    <div class="generic-grid" id="educationList"><p class="empty-note">Content coming soon.</p></div>
+  </section>
+
+
+</div>
+
+
+<script src="script.js"></script>
+<script src="bg.js"></script>
+</body>
+</html>
