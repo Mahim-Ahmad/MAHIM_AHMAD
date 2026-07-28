@@ -8,47 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   preloaderDone.then(() => {
     const heroText = document.querySelector('.hero-text');
-    const heroPhoto = document.querySelector('.hero-photo-wrap');
     if (heroText) heroText.classList.add('hero-in');
-    if (heroPhoto) {
-      heroPhoto.classList.add('hero-in');
-      heroPhoto.addEventListener('transitionend', () => alignHeroPhoto(), { once: true });
-    }
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroBg) heroBg.classList.add('hero-in');
   });
 });
 
-/* ============ HERO PHOTO ALIGNMENT ============ */
-function alignHeroPhoto() {
-  const photoWrap = document.querySelector('.hero-photo-wrap');
-  if (!photoWrap) return;
-
-  if (window.innerWidth <= 720) {
-    photoWrap.style.marginTop = '';
-    photoWrap.style.height = '';
-    return;
-  }
-
-  const grid = document.querySelector('.hero-grid');
-  const nameEl = document.getElementById('heroName');
-  const ctaRow = document.querySelector('.hero-cta-row');
-  if (!grid || !nameEl || !ctaRow) return;
-
-  const gridRect = grid.getBoundingClientRect();
-  const nameRect = nameEl.getBoundingClientRect();
-  const ctaRect = ctaRow.getBoundingClientRect();
-
-  const topOffset = Math.round(nameRect.top - gridRect.top);
-  const bottomOffset = Math.round(ctaRect.bottom - gridRect.top);
-
-  photoWrap.style.marginTop = topOffset + 'px';
-  photoWrap.style.height = Math.max(bottomOffset - topOffset, 0) + 'px';
-}
-
-let alignResizeTimer = null;
-window.addEventListener('resize', () => {
-  clearTimeout(alignResizeTimer);
-  alignResizeTimer = setTimeout(alignHeroPhoto, 120);
-});
 
 /* ============ PRELOADER ============ */
 function runPreloader() {
@@ -86,7 +51,7 @@ function runPreloader() {
     const pctLabel = document.getElementById('plPct');
     const bladesEl = document.getElementById('blades');
 
-    const DURATION = 1500;
+    const DURATION = 500;
     let start = null;
 
     function frame(t) {
@@ -134,12 +99,6 @@ async function loadPortfolio() {
     PORTFOLIO_DATA = data;
     render(data);
     setupThemes(data.themes);
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => setTimeout(alignHeroPhoto, 50));
-    }
-    if (preloaderDone) preloaderDone.then(() => setTimeout(alignHeroPhoto, 50));
-    setTimeout(alignHeroPhoto, 300);
   } catch (err) {
     console.error('Portfolio data failed to load:', err);
     document.querySelector('.hero').innerHTML =
@@ -288,6 +247,13 @@ function render(data) {
     if (marqueeWrap) marqueeWrap.style.display = 'none';
   }
 
+  /* ---- Hero background photo (shares the About section photo — one source of truth) ---- */
+  const heroBgImg = document.getElementById('heroBgImg');
+  if (heroBgImg && data.about.photo) {
+    heroBgImg.src = data.about.photo;
+    heroBgImg.alt = data.meta.name;
+  }
+
   const aboutHeadIcon = document.getElementById('aboutHeadIcon');
   if (aboutHeadIcon) aboutHeadIcon.innerHTML = ICONS.users;
 
@@ -431,7 +397,7 @@ function renderAboutStats(stats) {
 
   stats.forEach(stat => {
     const numEl = el('div', { className: 'about-stat-num', text: '0' });
-    const card = el('div', { className: 'about-stat glow-border always-glow' }, [
+    const card = el('div', { className: 'about-stat glow-border' }, [
       cardTopbar(),
       numEl,
       el('div', { className: 'about-stat-label', text: stat.label })
@@ -516,12 +482,12 @@ function buildProjectCard(proj) {
   const btnRow = el('div', { className: 'proj-btn-row' });
 
   if (proj.github) {
-    const ghBtn = el('a', { className: 'skc-detail-btn glow-border always-glow', href: proj.github, target: '_blank', rel: 'noopener' });
+    const ghBtn = el('a', { className: 'skc-detail-btn glow-border', href: proj.github, target: '_blank', rel: 'noopener' });
     ghBtn.innerHTML = ICONS.github + '<span>GitHub</span>';
     btnRow.appendChild(ghBtn);
   }
   if (proj.live) {
-    const liveBtn = el('a', { className: 'skc-detail-btn glow-border always-glow', href: proj.live, target: '_blank', rel: 'noopener' });
+    const liveBtn = el('a', { className: 'skc-detail-btn glow-border', href: proj.live, target: '_blank', rel: 'noopener' });
     liveBtn.innerHTML = ICONS.rocket + '<span>Live Site</span>';
     btnRow.appendChild(liveBtn);
   }
@@ -723,16 +689,14 @@ function renderSkills(categories, intro) {
 
   filters.forEach((f, i) => {
     const isActive = i === 0;
-    const btn = el('button', { className: 'skf-btn glow-border' + (isActive ? ' active always-glow' : '') });
+    const btn = el('button', { className: 'skf-btn glow-border' + (isActive ? ' active' : '') });
     btn.appendChild(el('span', { text: f.label }));
     btn.dataset.filter = f.id;
     btn.addEventListener('click', () => {
       filterWrap.querySelectorAll('.skf-btn').forEach(b => {
         b.classList.remove('active');
-        b.classList.remove('always-glow');
       });
       btn.classList.add('active');
-      btn.classList.add('always-glow');
       applySkillFilter(f.id);
     });
     filterWrap.appendChild(btn);
@@ -774,7 +738,7 @@ function renderSkills(categories, intro) {
     });
     card.appendChild(pillsWrap);
 
-    const detailBtn = el('button', { className: 'skc-detail-btn glow-border always-glow' });
+    const detailBtn = el('button', { className: 'skc-detail-btn glow-border' });
     detailBtn.innerHTML = ICONS.eye + '<span>Detail View</span>';
     detailBtn.addEventListener('click', () => openSkillModal(cat));
     card.appendChild(detailBtn);
@@ -989,7 +953,7 @@ function buildCertCard(cert) {
     el('div', { className: 'cert-issuer', text: [cert.issuer, cert.date].filter(Boolean).join(' \u00b7 ') })
   ]);
 
-  const detailBtn = el('button', { className: 'skc-detail-btn glow-border always-glow' });
+  const detailBtn = el('button', { className: 'skc-detail-btn glow-border' });
   detailBtn.innerHTML = ICONS.eye + '<span>Detail View</span>';
   detailBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1079,7 +1043,7 @@ function buildEduCard(edu) {
     el('span', { className: 'edu-gpa-label', text: 'GPA' })
   ]);
 
-  const certBtn = el('button', { className: 'edu-cert-btn glow-border always-glow' });
+  const certBtn = el('button', { className: 'edu-cert-btn glow-border' });
   certBtn.innerHTML = ICONS.eye + '<span>View Certificate</span>';
   certBtn.addEventListener('click', () => openCertModal(edu.certificate));
 
@@ -1150,7 +1114,7 @@ function buildUniversityCard(edu) {
   for (let i = 0; i < edu.totalSemesters; i++) {
     const cell = el('div', { className: 'sem-cell' });
     const label = el('label', { className: 'sem-label', text: 'Sem ' + (i + 1) });
-    const inputWrap = el('div', { className: 'sem-input-wrap glow-border always-glow' });
+    const inputWrap = el('div', { className: 'sem-input-wrap glow-border' });
     const input = document.createElement('input');
     input.type = 'number';
     input.min = '0';

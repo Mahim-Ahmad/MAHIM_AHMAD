@@ -1,6 +1,6 @@
 {
   "meta": {
-    "name": "Mahim",
+    "name": "Mahim.",
     "avatarInitials": "M",
     "avatarImage": "profile.png",
     "sheetLabel": "SHEET 01/06 — MAHIM.SE",
@@ -41,19 +41,14 @@
   "nav": [
     { "label": "Home", "href": "#home", "tag": "00" },
     { "label": "About", "href": "#about", "tag": "01" },
-    { "label": "Education", "href": "#education", "tag": "02" },
-    { "label": "Skills", "href": "#skills", "tag": "03" },
-    { "label": "Projects", "href": "#projects", "tag": "04" },
-    { "label": "GitHub", "href": "#github", "tag": "05" },
-    { "label": "Services", "href": "#services", "tag": "06" },
-    { "label": "Certificates", "href": "#certificates", "tag": "07" },
-    { "label": "Languages", "href": "#languages", "tag": "08" },
-    { "label": "Values", "href": "#values", "tag": "09" },
-    { "label": "Contact", "href": "#contact", "tag": "10" }
+    { "label": "Skills", "href": "#skills", "tag": "02" },
+    { "label": "Projects", "href": "#projects", "tag": "03" },
+    { "label": "Certificates", "href": "#certificates", "tag": "04" },
+    { "label": "Contact", "href": "#contact", "tag": "05" }
   ],
   "themes": [
+      { "name": "Dark Mode", "bg": "#0a0a0a", "bgAlt": "#171717", "ink": "#f2f2f2", "accent": "#9ca3af", "accent2": "#d4d4d8", "accent3": "#e5e5e5" },
     { "name": "Ocean Teal", "bg": "#081c1e", "bgAlt": "#0c2a2d", "ink": "#e8fbfb", "accent": "#2dd4bf", "accent2": "#4dd4ff", "accent3": "#34d399" },
-    { "name": "Dark Mode", "bg": "#0a0a0a", "bgAlt": "#171717", "ink": "#f2f2f2", "accent": "#9ca3af", "accent2": "#d4d4d8", "accent3": "#e5e5e5" },
     { "name": "White Mode", "bg": "#ffffff", "bgAlt": "#f3f4f6", "ink": "#111827", "accent": "#0d9488", "accent2": "#0891b2", "accent3": "#059669" }
   ],
   "techMarquee": [

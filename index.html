@@ -96,42 +96,36 @@
 </nav>
 </header>
 <div class="hero" id="home">
-  <div class="hero-grid">
-    <div class="hero-text">
-      <div class="status-badge glow-border" id="statusBadge">
-        <span class="status-dot"></span>
-        <span id="statusBadgeText"></span>
-      </div>
-      <div class="eyebrow">
-        <span class="eyebrow-icon" id="eyebrowIcon"></span>
-        <span id="drawingNo"></span>
-      </div>
-      <h1 id="heroName" class="gradient-name"></h1>
-      <div class="typewriter-line">
-        <span class="tw-prompt-icon" id="twPromptIcon"></span>
-        <span class="tw-text" id="typewriterText"></span><span class="tw-cursor">|</span>
-      </div>
-      <p class="hero-sub" id="tagline"></p>
-      <div class="hero-cta-row">
-        <div class="hero-cta" id="heroCta"></div>
-      </div>
-    </div>
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-outer">
-        <div class="hero-photo-ring" aria-hidden="true"></div>
-        <div class="hero-photo-frame">
-          <img src="hero-photo.png" alt="Mahim" class="hero-photo">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-bg-img" id="heroBgImg" alt="">
+    <div class="hero-bg-fade"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="status-badge glow-border" id="statusBadge">
+          <span class="status-dot"></span>
+          <span id="statusBadgeText"></span>
+        </div>
+        <div class="eyebrow">
+          <span class="eyebrow-icon" id="eyebrowIcon"></span>
+          <span id="drawingNo"></span>
+        </div>
+        <h1 id="heroName" class="gradient-name"></h1>
+        <div class="typewriter-line">
+          <span class="tw-prompt-icon" id="twPromptIcon"></span>
+          <span class="tw-text" id="typewriterText"></span><span class="tw-cursor">|</span>
+        </div>
+        <p class="hero-sub" id="tagline"></p>
+        <div class="hero-cta-row">
+          <div class="hero-cta" id="heroCta"></div>
         </div>
       </div>
-      <p class="hero-photo-caption"><strong>Software Engineering Student</strong>Daffodil International University</p>
     </div>
   </div>
-  <a href="#about" class="scroll-cue" aria-label="Scroll to explore">
-    <span>Scroll to explore</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-  </a>
-
+  
 </div>
+
 <!-- ===== TECH MARQUEE ===== -->
 <div class="tech-marquee" id="techMarquee" aria-hidden="true">
   <div class="tech-marquee-track" id="techMarqueeTrack"></div>
