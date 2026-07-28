@@ -312,6 +312,15 @@ function render(data) {
     renderAboutStats(data.about.stats);
   }
 
+  const newsHighlightsHeadIcon = document.getElementById('newsHighlightsHeadIcon');
+  if (newsHighlightsHeadIcon) newsHighlightsHeadIcon.innerHTML = ICONS.spark;
+  const newsHeadIcon = document.getElementById('newsHeadIcon');
+  if (newsHeadIcon) newsHeadIcon.innerHTML = ICONS.spark;
+  const highlightsHeadIcon = document.getElementById('highlightsHeadIcon');
+  if (highlightsHeadIcon) highlightsHeadIcon.innerHTML = ICONS.award;
+  renderNews(data.news || []);
+  renderHighlights(data.highlights || []);
+
   const skillsHeadIcon = document.getElementById('skillsHeadIcon');
   if (skillsHeadIcon) skillsHeadIcon.innerHTML = ICONS.tools;
   if (data.skillCategories && data.skillCategories.length) {
@@ -397,7 +406,7 @@ function renderAboutStats(stats) {
 
   stats.forEach(stat => {
     const numEl = el('div', { className: 'about-stat-num', text: '0' });
-    const card = el('div', { className: 'about-stat glow-border' }, [
+    const card = el('div', { className: 'about-stat glow-border always-glow' }, [
       cardTopbar(),
       numEl,
       el('div', { className: 'about-stat-label', text: stat.label })
@@ -463,7 +472,7 @@ function renderProjects(projects) {
 }
 
 function buildProjectCard(proj) {
-  const card = el('div', { className: 'skill-card proj-card glow-border' });
+  const card = el('div', { className: 'skill-card proj-card glow-border always-glow' });
 
   card.appendChild(cardTopbar());
 
@@ -494,6 +503,62 @@ function buildProjectCard(proj) {
 
   card.appendChild(btnRow);
   return card;
+}
+
+/* ============ NEWS (slim numbered list) ============ */
+function renderNews(items) {
+  const wrap = document.getElementById('newsList');
+  if (!wrap) return;
+  if (!items || !items.length) return;
+  wrap.innerHTML = '';
+  wrap.classList.remove('generic-grid');
+  wrap.classList.add('news-list-slim');
+  items.forEach((item, i) => {
+    const row = el('div', { className: 'news-list-row' });
+    row.appendChild(el('span', { className: 'news-list-num', text: String(i + 1).padStart(2, '0') }));
+    const textCol = el('div', { className: 'news-list-textcol' }, [
+      el('div', { className: 'news-list-title', text: item.title })
+    ]);
+    if (item.description) {
+      textCol.appendChild(el('div', { className: 'news-list-desc', text: item.description }));
+    }
+    row.appendChild(textCol);
+    if (item.date) {
+      row.appendChild(el('span', { className: 'news-list-date', text: item.date }));
+    }
+    wrap.appendChild(row);
+  });
+}
+
+/* ============ HIGHLIGHTS (auto-advancing slideshow) ============ */
+function renderHighlights(photos) {
+  const wrap = document.getElementById('highlightsList');
+  if (!wrap) return;
+  if (!photos || !photos.length) return;
+  wrap.innerHTML = '';
+  wrap.classList.remove('generic-grid', 'highlight-grid');
+  wrap.classList.add('highlight-slideshow');
+
+  const frame = el('div', { className: 'highlight-slide-frame glow-border' });
+  const imgs = photos.map((src, i) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Highlight';
+    img.className = 'highlight-slide-img' + (i === 0 ? ' active' : '');
+    img.loading = 'lazy';
+    frame.appendChild(img);
+    return img;
+  });
+  wrap.appendChild(frame);
+
+  if (imgs.length > 1) {
+    let idx = 0;
+    setInterval(() => {
+      imgs[idx].classList.remove('active');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, 2500);
+  }
 }
 
 /* ============ GITHUB ACTIVITY ============ */

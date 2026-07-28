@@ -44,7 +44,8 @@
     { "label": "Skills", "href": "#skills", "tag": "02" },
     { "label": "Projects", "href": "#projects", "tag": "03" },
     { "label": "Certificates", "href": "#certificates", "tag": "04" },
-    { "label": "Contact", "href": "#contact", "tag": "05" }
+    { "label": "News & Highlights", "href": "#news-highlights", "tag": "05" },
+    { "label": "Contact", "href": "#contact", "tag": "06" }
   ],
   "themes": [
       { "name": "Dark Mode", "bg": "#0a0a0a", "bgAlt": "#171717", "ink": "#f2f2f2", "accent": "#9ca3af", "accent2": "#d4d4d8", "accent3": "#e5e5e5" },
@@ -97,6 +98,15 @@
       { "num": 3, "suffix": "", "label": "Years of Learning" }
     ]
   },
+  "news": [
+    { "title": "Working on RecycleHub", "date": "", "description": "Building RecycleHub, a smart AI-powered resale system, as a system-analysis project turned working prototype." },
+    { "title": "Working on Portfolio Website", "date": "", "description": "Designing and building this personal portfolio site from the ground up." }
+  ],
+  "highlights": [
+    "highlights/pic1.jpg",
+    "highlights/pic2.jpg",
+    "highlights/pic3.jpg"
+  ],
   "skillsIntro": "Comprehensive skill matrix spanning programming languages, software engineering, web development, AI/ML, tools, design, and soft skills.",
   "skillCategories": [
     { "id": "programming-languages", "title": "Programming Languages", "description": "Core languages used across coursework, coding practice, and project builds.", "icon": "code", "items": [
