@@ -1969,27 +1969,36 @@ section{ padding: 70px 0; }
 .news-list-slim{
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 .news-list-row{
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 16px;
-  padding: 18px 20px;
-  border: 1px solid var(--grid-line-strong);
-  background: var(--bg-alt);
-  border-radius: 12px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--grid-line-strong);
+  transition: padding-left 0.25s ease;
 }
-.news-list-num{
-  font-family:'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  font-size: 14px;
+.news-list-row:first-child{ padding-top: 4px; }
+.news-list-row:last-of-type{ border-bottom: none; }
+.news-list-row:hover{
+  padding-left: 8px;
+}
+.news-list-icon{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
   flex-shrink: 0;
-  background: linear-gradient(100deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  margin-top: 8px;
+}
+.news-more-row{
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+.news-more-btn{
+  cursor: pointer;
+  background: transparent;
 }
 .news-list-textcol{ flex: 1; min-width: 0; }
 .news-list-title{

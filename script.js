@@ -526,7 +526,7 @@ function buildProjectCard(proj) {
   return card;
 }
 
-/* ============ NEWS (slim numbered list) ============ */
+/* ============ NEWS (icon list, capped with See More) ============ */
 function renderNews(items) {
   const wrap = document.getElementById('newsList');
   if (!wrap) return;
@@ -534,9 +534,10 @@ function renderNews(items) {
   wrap.innerHTML = '';
   wrap.classList.remove('generic-grid');
   wrap.classList.add('news-list-slim');
-  items.forEach((item, i) => {
+
+  function makeNewsRow(item) {
     const row = el('div', { className: 'news-list-row' });
-    row.appendChild(el('span', { className: 'news-list-num', text: String(i + 1).padStart(2, '0') }));
+    row.appendChild(el('span', { className: 'news-list-icon' }));
     const textCol = el('div', { className: 'news-list-textcol' }, [
       el('div', { className: 'news-list-title', text: item.title })
     ]);
@@ -547,8 +548,34 @@ function renderNews(items) {
     if (item.date) {
       row.appendChild(el('span', { className: 'news-list-date', text: item.date }));
     }
-    wrap.appendChild(row);
-  });
+    return row;
+  }
+
+  const VISIBLE_COUNT = 5;
+  items.slice(0, VISIBLE_COUNT).forEach(item => wrap.appendChild(makeNewsRow(item)));
+
+  if (items.length > VISIBLE_COUNT) {
+    let expanded = false;
+    const moreRow = el('div', { className: 'news-more-row' });
+    const moreBtn = el('button', { className: 'cta-btn glow-border cta-secondary news-more-btn' });
+    const moreBtnLabel = el('span', { text: 'See More' });
+    moreBtn.appendChild(moreBtnLabel);
+    moreRow.appendChild(moreBtn);
+    wrap.appendChild(moreRow);
+    moreBtn.addEventListener('click', () => {
+      expanded = !expanded;
+      if (expanded) {
+        items.slice(VISIBLE_COUNT).forEach(item => wrap.insertBefore(makeNewsRow(item), moreRow));
+        moreBtnLabel.textContent = 'See Less';
+      } else {
+        wrap.querySelectorAll('.news-list-row').forEach((row, i) => {
+          if (i >= VISIBLE_COUNT) row.remove();
+        });
+        moreBtnLabel.textContent = 'See More';
+        moreRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  }
 }
 
 /* ============ HIGHLIGHTS (auto-advancing slideshow) ============ */
