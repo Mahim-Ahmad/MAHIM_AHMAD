@@ -117,6 +117,16 @@ function el(tag, opts = {}, children = []) {
   return node;
 }
 
+/* Keeps emails/phone numbers from breaking mid-word at a hyphen (e.g. "mahim242-35-" /
+   "705@diu.edu.bd"). Swaps hyphens for a non-breaking hyphen and, for emails, adds a
+   zero-width space right before the @ so a wrap (if ever needed) lands there instead. */
+function formatContactValue(value) {
+  if (typeof value !== 'string') return value;
+  let v = value.replace(/-/g, '\u2011');
+  if (v.includes('@')) v = v.replace('@', '\u200B@');
+  return v;
+}
+
 /* ============ MULTI-PAGE NAVIGATION HELPERS ============ */
 function navFileFromLabel(label) {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.html';
@@ -162,6 +172,17 @@ function render(data) {
     const li = el('li', {}, [a]);
     navWrap.appendChild(li);
   });
+
+  if (!document.getElementById('navFooter')) {
+    const navFooter = el('div', { className: 'nav-footer' });
+    navFooter.id = 'navFooter';
+    navFooter.appendChild(document.createTextNode('Portfolio last updated'));
+    navFooter.appendChild(document.createElement('br'));
+    const navFooterDate = el('span', { text: 'July 29, 2026' });
+    navFooterDate.id = 'navFooterDate';
+    navFooter.appendChild(navFooterDate);
+    navWrap.insertAdjacentElement('afterend', navFooter);
+  }
 
   const mobileNavWrap = document.getElementById('mobileMenuLinks');
   if (mobileNavWrap) {
@@ -712,7 +733,7 @@ function renderContact(contact) {
       row.appendChild(icon);
       row.appendChild(el('div', {}, [
         el('div', { className: 'cir-label', text: item.label }),
-        el('div', { className: 'cir-value', text: item.value })
+        el('div', { className: 'cir-value', text: formatContactValue(item.value) })
       ]));
       infoWrap.appendChild(row);
     });
@@ -1471,10 +1492,10 @@ function renderFooter(data) {
       const iconSpan = el('span', { className: 'footer-link-icon' });
       iconSpan.innerHTML = ICONS[item.icon] || ICONS.pin;
       if (item.href) {
-        const a = el('a', { href: item.href }, [iconSpan, el('span', { text: item.value })]);
+        const a = el('a', { href: item.href }, [iconSpan, el('span', { className: 'footer-contact-value', text: formatContactValue(item.value) })]);
         contactWrap.appendChild(el('li', {}, [a]));
       } else {
-        contactWrap.appendChild(el('li', {}, [iconSpan, el('span', { text: item.value })]));
+        contactWrap.appendChild(el('li', {}, [iconSpan, el('span', { className: 'footer-contact-value', text: formatContactValue(item.value) })]));
       }
     });
   }
