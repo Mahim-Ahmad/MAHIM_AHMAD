@@ -30,7 +30,7 @@
   function injectStyles() {
     const css = `
     #mcbToggle{
-      position:fixed; right:22px; bottom:22px; z-index:9999;
+      position:fixed; right:22px; bottom:22px; z-index:9000;
       width:56px; height:56px; border-radius:50%;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
       border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
@@ -45,7 +45,7 @@
     }
 
     #mcbPanel{
-      position:fixed; right:22px; bottom:90px; z-index:9999;
+      position:fixed; right:22px; bottom:90px; z-index:9000;
       width:330px; max-width:calc(100vw - 32px); height:440px; max-height:calc(100vh - 130px);
       background: var(--bg-alt); color: var(--ink);
       border:1px solid var(--grid-line-strong); border-radius:16px;
@@ -257,7 +257,8 @@
     if (!DATA) return "I'm still loading Mahim's info — please try again in a second.";
     const q = raw.toLowerCase();
 
-    const has = (...words) => words.some(w => q.includes(w));
+    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const has = (...words) => words.some(w => new RegExp('\\b' + escapeRe(w) + '\\b', 'i').test(q));
 
     // Greetings / smalltalk
     if (has('hi', 'hello', 'hey', 'kemon acho', 'assalamu')) {

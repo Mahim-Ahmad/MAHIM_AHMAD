@@ -472,7 +472,7 @@ function renderProjects(projects) {
 }
 
 function buildProjectCard(proj) {
-  const card = el('div', { className: 'skill-card proj-card glow-border always-glow' });
+  const card = el('div', { className: 'skill-card proj-card glow-border' });
 
   card.appendChild(cardTopbar());
 
@@ -537,7 +537,7 @@ function renderHighlights(photos) {
   if (!photos || !photos.length) return;
   wrap.innerHTML = '';
   wrap.classList.remove('generic-grid', 'highlight-grid');
-  wrap.classList.add('highlight-slideshow');
+  wrap.classList.add('highlight-slideshow-wrap');
 
   const frame = el('div', { className: 'highlight-slide-frame glow-border' });
   const imgs = photos.map((src, i) => {
@@ -551,14 +551,41 @@ function renderHighlights(photos) {
   });
   wrap.appendChild(frame);
 
-  if (imgs.length > 1) {
-    let idx = 0;
-    setInterval(() => {
-      imgs[idx].classList.remove('active');
-      idx = (idx + 1) % imgs.length;
-      imgs[idx].classList.add('active');
-    }, 2500);
+  let idx = 0;
+  let timer = null;
+  const dots = [];
+
+  function goTo(newIdx) {
+    imgs[idx].classList.remove('active');
+    dots[idx].classList.remove('active');
+    idx = newIdx;
+    imgs[idx].classList.add('active');
+    dots[idx].classList.add('active');
   }
+
+  function startAuto() {
+    if (timer) clearInterval(timer);
+    if (imgs.length > 1) {
+      timer = setInterval(() => goTo((idx + 1) % imgs.length), 2500);
+    }
+  }
+
+  if (imgs.length > 1) {
+    const numRow = el('div', { className: 'highlight-num-row' });
+    photos.forEach((_, i) => {
+      const dot = el('button', { className: 'highlight-num-dot' + (i === 0 ? ' active' : ''), text: String(i + 1) });
+      dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+      dot.addEventListener('click', () => {
+        goTo(i);
+        startAuto();
+      });
+      dots.push(dot);
+      numRow.appendChild(dot);
+    });
+    wrap.appendChild(numRow);
+  }
+
+  startAuto();
 }
 
 /* ============ GITHUB ACTIVITY ============ */
