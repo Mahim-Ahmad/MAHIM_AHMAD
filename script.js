@@ -143,6 +143,45 @@ function currentPageFile() {
   return p && p.length ? p : 'index.html';
 }
 
+/* ============ PREV / NEXT PAGE NAV ============ */
+function pageNavIcon(direction) {
+  const svg = direction === 'prev'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+  const span = el('span', { className: 'page-nav-icon' });
+  span.innerHTML = svg;
+  return span;
+}
+function renderPageNav(data) {
+  const wrap = document.getElementById('pageNav');
+  if (!wrap || !data.nav || !data.nav.length) return;
+  const nav = data.nav;
+  const curPage = currentPageFile();
+  const idx = nav.findIndex(item => hashToPage(item.href) === curPage);
+  if (idx === -1) return;
+
+  wrap.innerHTML = '';
+  wrap.classList.toggle('page-nav-end', idx === 0);
+
+  if (idx > 0) {
+    const prevItem = nav[(idx - 1 + nav.length) % nav.length];
+    const prevText = el('span', { className: 'page-nav-text' }, [
+      el('span', { className: 'page-nav-label', text: 'Previous' }),
+      el('span', { className: 'page-nav-title', text: prevItem.label })
+    ]);
+    const prevBtn = el('a', { className: 'page-nav-btn page-nav-prev glow-border', href: hashToPage(prevItem.href) }, [pageNavIcon('prev'), prevText]);
+    wrap.appendChild(prevBtn);
+  }
+
+  const nextItem = nav[(idx + 1) % nav.length];
+  const nextText = el('span', { className: 'page-nav-text' }, [
+    el('span', { className: 'page-nav-label', text: 'Next' }),
+    el('span', { className: 'page-nav-title', text: nextItem.label })
+  ]);
+  const nextBtn = el('a', { className: 'page-nav-btn page-nav-next glow-border', href: hashToPage(nextItem.href) }, [nextText, pageNavIcon('next')]);
+  wrap.appendChild(nextBtn);
+}
+
 /* Shared gradient top-bar (same accent used on Project cards) — call first for any card */
 function cardTopbar() {
   return el('div', { className: 'card-topbar' });
@@ -193,6 +232,8 @@ function render(data) {
       mobileNavWrap.appendChild(el('li', {}, [a]));
     });
   }
+
+  renderPageNav(data);
 
   const eyebrowIconEl = document.getElementById('eyebrowIcon');
   if (eyebrowIconEl) eyebrowIconEl.innerHTML = ICONS.spark;
